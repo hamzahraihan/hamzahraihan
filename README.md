@@ -23,9 +23,13 @@ You can call me Hamzah. I work with React Ecosystem, and currently learning flut
 
 <div align="center">
 
-![GitHub Stats Card](https://ghstats.dev/api/card?username=hamzahraihan&theme=kanagawa&size=compact)
+![GitHub Stats Card](https://github-readme-stats.vercel.app/api?username=hamzahraihan&show_icons=true&bg_color=1f1f28&title_color=7e9cd8&text_color=dcd7ba&icon_color=957fb8&border_color=363646)
 
-![Top Languages](https://ghstats.dev/api/langs?username=hamzahraihan&theme=kanagawa)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=hamzahraihan&layout=compact&bg_color=1f1f28&title_color=7e9cd8&text_color=dcd7ba&border_color=363646)
+
+<!-- ![GitHub Stats Card](https://ghstats.dev/api/card?username=hamzahraihan&theme=kanagawa&size=compact)
+
+![Top Languages](https://ghstats.dev/api/langs?username=hamzahraihan&theme=kanagawa) -->
 
 
 </div>
