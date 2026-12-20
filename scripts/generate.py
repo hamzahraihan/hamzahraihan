@@ -398,7 +398,8 @@ def build_graph(theme, contribs):
         d -= dt.timedelta(days=1)
 
     W, H = 980, 380
-    x0, x1, base, ph = 108, 944, 322, 168
+    M = 30  # shared left/right content margin
+    x0, x1, base, ph = 62, W - M, 322, 168
     top = nice_top(best)
     slot = (x1 - x0) / dim
     bw = slot * 0.7
@@ -422,7 +423,7 @@ def build_graph(theme, contribs):
         (f"{streak}d", "Current Streak"),
     ]
     for i, (v, l) in enumerate(stats):
-        x = 30 + i * 174
+        x = M + i * 174
         s.append(f'<rect x="{x}" y="66" width="5" height="40" fill="url(#vdots)"/>')
         s.append(f'<text x="{x + 16}" y="92" font-family="{FONT}" font-size="27" fill="{t["text"]}">{escape(v)}</text>')
         s.append(f'<text x="{x + 16}" y="109" font-family="{FONT}" font-size="12" fill="{t["sub"]}">{escape(l)}</text>')
@@ -431,7 +432,7 @@ def build_graph(theme, contribs):
     for val in (0, top / 2, top):
         y = base - ph * (val / top if top else 0)
         label = f"{val:.0f}"
-        s.append(f'<text x="{x0 - 16}" y="{y + 4:.1f}" text-anchor="end" font-family="{FONT}" font-size="11" fill="{t["axis"]}">{label}</text>')
+        s.append(f'<text x="{M}" y="{y + 4:.1f}" text-anchor="start" font-family="{FONT}" font-size="11" fill="{t["axis"]}">{label}</text>')
         if val:
             s.append(f'<line x1="{x0 - 4}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{t["grid"]}" stroke-dasharray="2 4"/>')
     s.append(f'<line x1="{x0 - 4}" x2="{x1}" y1="{base}" y2="{base}" stroke="{t["axis"]}" stroke-width="1.2"/>')
