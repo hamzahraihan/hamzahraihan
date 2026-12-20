@@ -249,7 +249,7 @@ def uptime(created):
 def build_card(theme, stats):
     t = THEMES[theme]
     W = 58  # info column width in chars
-    fs, cw_info, lh = 14, 14 * 0.602, 18.5
+    fs, cw_info, lh = 12, 12 * 0.602, 16
     style = CFG.get("avatar_style", "dither")  # "dither", "image" or "none"
     IMG_W, IMG_H = 300, 300
     art_w = IMG_W if style != "none" else 0
@@ -309,7 +309,6 @@ def build_card(theme, stats):
         svg.append(f'<image x="{gx}" y="{ay:.1f}" width="{IMG_W}" height="{IMG_H}" preserveAspectRatio="none" '
                    f'{"style=" + chr(34) + "image-rendering:pixelated" + chr(34) if style == "dither" else ""} clip-path="url(#av)" '
                    f'href="{avatar_data_uri(theme, IMG_W, IMG_H, style)}"/>')
-        svg.append(f'<rect x="{gx}" y="{ay:.1f}" width="{IMG_W}" height="{IMG_H}" rx="22" fill="none" stroke="{t["rule"]}" stroke-width="1"/>')
 
     # info
     iy = pad + (inner_h - info_h) / 2 + fs
