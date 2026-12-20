@@ -279,15 +279,12 @@ def build_card(theme, stats):
         for k, v in contact:
             rows.append(kv(k, v))
     rows.append(section("GitHub Stats"))
-    half = (W - 3) // 2
-
-    def pair(l1, v1, l2, v2):
-        a, b = kv(l1, v1, half), kv(l2, v2, W - half - 3)
-        return a + [(" | ", "dot")] + b
-
     f = lambda v: "-" if v is None else f"{v:,}"
-    rows.append(pair("Repos", f"{f(stats['repos'])} {{Contributed: {f(stats['contributed'])}}}", "Stars", f(stats["stars"])))
-    rows.append(pair("Commits", f(stats["commits"]), "Followers", f(stats["followers"])))
+    rows.append(kv("Repos", f(stats["repos"])))
+    rows.append(kv("Stars", f(stats["stars"])))
+    rows.append(kv("Commits", f(stats["commits"])))
+    rows.append(kv("Followers", f(stats["followers"])))
+    rows.append(kv("Contributed", f(stats["contributed"])))
     rows.append(None)  # swatches
 
     pad = 46
