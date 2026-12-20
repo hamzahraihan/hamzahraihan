@@ -1,0 +1,21 @@
+{
+  "github": "hamzahraihan",
+  "name": "hamzah",
+  "host": "hamzahraihan",
+  "avatar": "assets/avatar.png",
+  "avatar_style": "dither",
+  "about": [
+    ["OS", "Windows 11"],
+    ["Location", "Indonesia"],
+    ["Stack", "React, Next.js, Flutter"],
+    ["Tools", "Docker, Git, VS Code"],
+    ["Languages", "TypeScript, JavaScript, Dart, Kotlin"],
+    ["Role", "Frontend & Mobile Developer"],
+    ["AI.Agents", "OpenCode, Oh My Pi"]
+  ],
+  "contact": [
+    ["Email", ""],
+    ["LinkedIn", ""],
+    ["Twitter", ""]
+  ]
+}
