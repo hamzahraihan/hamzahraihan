@@ -347,6 +347,27 @@ def build_card(theme, stats):
 
 
 # --------------------------------------------------------------------------- graph
+PIXEL_ARROW = (
+    "...###...",
+    "...###...",
+    "...###...",
+    "...###...",
+    "#########",
+    ".#######.",
+    "..#####..",
+    "...###...",
+    "....#....",
+)
+
+
+def pixel_arrow(cx, y, cell=2, color="#fff"):
+    """8-bit down arrow centred on cx, starting at y."""
+    w = len(PIXEL_ARROW[0])
+    return "".join(
+        f'<rect x="{cx + (c - w / 2) * cell:.1f}" y="{y + r * cell:.1f}" width="{cell}" height="{cell}" fill="{color}"/>'
+        for r, row in enumerate(PIXEL_ARROW) for c, ch in enumerate(row) if ch == "#")
+
+
 def nice_top(m):
     for step in (5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000):
         top = -(-max(m, 1) // step) * step
@@ -439,8 +460,12 @@ def build_graph(theme, contribs):
     tx = x0 + (today.day - 1) * slot + slot / 2
     tc = counts[today.day - 1] or 0
     ty = base - max(3, ph * tc / top) - 12 if tc else base - 22
-    s.append(f'<text x="{tx:.1f}" y="{ty - 12:.1f}" text-anchor="middle" font-family="{FONT}" font-size="11" font-weight="700" fill="{t["text"]}">Today</text>')
-    s.append(f'<polygon points="{tx - 3:.1f},{ty - 8:.1f} {tx + 3:.1f},{ty - 8:.1f} {tx + 3:.1f},{ty - 3:.1f} {tx + 6:.1f},{ty - 3:.1f} {tx:.1f},{ty + 3:.1f} {tx - 6:.1f},{ty - 3:.1f} {tx - 3:.1f},{ty - 3:.1f}" fill="{t["text"]}"/>')
+    bob = ('<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0;0 6;0 0" '
+           'keyTimes="0;0.25;0.5;0.75;1" dur="1.2s" repeatCount="indefinite" calcMode="discrete"/>')
+    s.append(f"<g>{bob}")
+    s.append(f'<text x="{tx:.1f}" y="{ty - 13:.1f}" text-anchor="middle" font-family="{FONT}" font-size="11" font-weight="700" fill="{t["text"]}">Today</text>')
+    s.append(pixel_arrow(tx, ty - 10, 2, t["text"]))
+    s.append("</g>")
     s.append("</svg>")
     return "\n".join(s)
 
