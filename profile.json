@@ -7,15 +7,14 @@
   "about": [
     ["OS", "Windows 11"],
     ["Location", "Indonesia"],
-    ["Stack", "React, Next.js, Flutter"],
-    ["Tools", "Docker, Git, VS Code"],
-    ["Languages", "TypeScript, JavaScript, Dart, Kotlin"],
-    ["Role", "Frontend & Mobile Developer"],
-    ["AI.Agents", "OpenCode, Oh My Pi"]
+    ["Stack", "React, Next.js, SpringBoot"],
+    ["Tools", "Docker, Git, Claude"],
+    ["Languages", "TypeScript, C++, Java, Kotlin"],
+    ["Role", "Software Engineer"],
+    ["AI.Agents", "OpenCode, Claude Code"]
   ],
   "contact": [
     ["Email", ""],
     ["LinkedIn", ""],
-    ["Twitter", ""]
   ]
 }
