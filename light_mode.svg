@@ -1,64 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="934" height="392" viewBox="0 0 934 392" role="img" aria-label="hamzah profile card">
-<rect width="934" height="392" rx="18" fill="#eff1f5"/>
-<defs><clipPath id="av"><rect x="46" y="46.0" width="300" height="300" rx="22"/></clipPath></defs>
-<image x="46" y="46.0" width="300" height="300" preserveAspectRatio="xMidYMid slice" clip-path="url(#av)" href="data:image/png;base64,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"/>
-<rect x="46" y="46.0" width="300" height="300" rx="22" fill="none" stroke="#bcc0cc" stroke-width="1"/>
-<text x="400" y="80.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<svg xmlns="http://www.w3.org/2000/svg" width="934" height="406" viewBox="0 0 934 406" role="img" aria-label="hamzah profile card">
+<rect width="934" height="406" rx="18" fill="#eff1f5"/>
+<defs><clipPath id="av"><rect x="46" y="53.2" width="300" height="300" rx="22"/></clipPath></defs>
+<image x="46" y="53.2" width="300" height="300" preserveAspectRatio="xMidYMid slice" clip-path="url(#av)" href="data:image/png;base64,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"/>
+<rect x="46" y="53.2" width="300" height="300" rx="22" fill="none" stroke="#bcc0cc" stroke-width="1"/>
+<text x="400" y="60.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#1e66f5">hamzah@hamzahraihan </tspan>
 <tspan fill="#9ca0b0">                                      </tspan>
 </text>
-<line x1="571.1" x2="886.3" y1="76.0" y2="76.0" stroke="#bcc0cc" stroke-width="1"/>
-<text x="400" y="99.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<line x1="571.1" x2="886.3" y1="55.5" y2="55.5" stroke="#bcc0cc" stroke-width="1"/>
+<text x="400" y="78.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#4c4f69">. OS:</tspan>
 <tspan fill="#9ca0b0"> ......................................... </tspan>
 <tspan fill="#1e66f5">Windows 11</tspan>
 </text>
-<text x="400" y="117.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<text x="400" y="97.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#4c4f69">. Uptime:</tspan>
 <tspan fill="#9ca0b0"> ..................... </tspan>
 <tspan fill="#1e66f5">4 years, 9 months, 12 days</tspan>
 </text>
-<text x="400" y="136.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<text x="400" y="115.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#4c4f69">. Location:</tspan>
 <tspan fill="#9ca0b0"> .................................... </tspan>
 <tspan fill="#1e66f5">Indonesia</tspan>
 </text>
-<text x="400" y="154.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<text x="400" y="134.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#4c4f69">. Stack:</tspan>
-<tspan fill="#9ca0b0"> ......................... </tspan>
-<tspan fill="#1e66f5">React, Next.js, Flutter</tspan>
-</text>
-<text x="400" y="173.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
-<tspan fill="#4c4f69">. Tools:</tspan>
-<tspan fill="#9ca0b0"> ............................ </tspan>
-<tspan fill="#1e66f5">Docker, Git, VS Code</tspan>
-</text>
-<text x="400" y="191.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
-<tspan fill="#4c4f69">. Languages:</tspan>
-<tspan fill="#9ca0b0"> ........ </tspan>
-<tspan fill="#1e66f5">TypeScript, JavaScript, Dart, Kotlin</tspan>
-</text>
-<text x="400" y="210.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
-<tspan fill="#4c4f69">. Role:</tspan>
 <tspan fill="#9ca0b0"> ...................... </tspan>
-<tspan fill="#1e66f5">Frontend &amp; Mobile Developer</tspan>
+<tspan fill="#1e66f5">React, Next.js, SpringBoot</tspan>
 </text>
-<text x="400" y="228.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<text x="400" y="152.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<tspan fill="#4c4f69">. Tools:</tspan>
+<tspan fill="#9ca0b0"> ............................. </tspan>
+<tspan fill="#1e66f5">Docker, Git, Claude</tspan>
+</text>
+<text x="400" y="171.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<tspan fill="#4c4f69">. Languages:</tspan>
+<tspan fill="#9ca0b0"> ............... </tspan>
+<tspan fill="#1e66f5">TypeScript, C++, Java, Kotlin</tspan>
+</text>
+<text x="400" y="189.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<tspan fill="#4c4f69">. Role:</tspan>
+<tspan fill="#9ca0b0"> ................................ </tspan>
+<tspan fill="#1e66f5">Software Engineer</tspan>
+</text>
+<text x="400" y="208.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#4c4f69">. AI.Agents:</tspan>
-<tspan fill="#9ca0b0"> .......................... </tspan>
-<tspan fill="#1e66f5">OpenCode, Oh My Pi</tspan>
+<tspan fill="#9ca0b0"> ....................... </tspan>
+<tspan fill="#1e66f5">OpenCode, Claude Code</tspan>
 </text>
-<text x="400" y="247.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<text x="400" y="226.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#4c4f69">. GitHub:</tspan>
 <tspan fill="#9ca0b0"> ................................... </tspan>
 <tspan fill="#1e66f5">hamzahraihan</tspan>
 </text>
-<text x="400" y="265.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<text x="400" y="245.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<tspan fill="#4c4f69">- Contact </tspan>
+<tspan fill="#9ca0b0">                                                </tspan>
+</text>
+<line x1="486.8" x2="886.3" y1="240.5" y2="240.5" stroke="#bcc0cc" stroke-width="1"/>
+<text x="400" y="263.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<tspan fill="#4c4f69">. Email:</tspan>
+<tspan fill="#9ca0b0"> ........................ </tspan>
+<tspan fill="#1e66f5">hamzahraihanif@gmail.com</tspan>
+</text>
+<text x="400" y="282.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<tspan fill="#4c4f69">. LinkedIn:</tspan>
+<tspan fill="#9ca0b0"> ............................. </tspan>
+<tspan fill="#1e66f5">in/hamzahraihan/</tspan>
+</text>
+<text x="400" y="300.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#4c4f69">- GitHub Stats </tspan>
 <tspan fill="#9ca0b0">                                           </tspan>
 </text>
-<line x1="528.9" x2="886.3" y1="261.0" y2="261.0" stroke="#bcc0cc" stroke-width="1"/>
-<text x="400" y="284.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<line x1="528.9" x2="886.3" y1="296.0" y2="296.0" stroke="#bcc0cc" stroke-width="1"/>
+<text x="400" y="319.0" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#4c4f69">. Repos:</tspan>
 <tspan fill="#9ca0b0"> .. </tspan>
 <tspan fill="#1e66f5">84 {Contributed: 3}</tspan>
@@ -67,21 +82,21 @@
 <tspan fill="#9ca0b0"> ................ </tspan>
 <tspan fill="#1e66f5">31</tspan>
 </text>
-<text x="400" y="302.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
+<text x="400" y="337.5" font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="14" xml:space="preserve">
 <tspan fill="#4c4f69">. Commits:</tspan>
 <tspan fill="#9ca0b0"> ......... </tspan>
-<tspan fill="#1e66f5">10,756</tspan>
+<tspan fill="#1e66f5">10,764</tspan>
 <tspan fill="#9ca0b0"> | </tspan>
 <tspan fill="#4c4f69">. Followers:</tspan>
 <tspan fill="#9ca0b0"> ............ </tspan>
 <tspan fill="#1e66f5">91</tspan>
 </text>
-<rect x="400" y="315.0" width="23" height="14" fill="#acb0be"/>
-<rect x="423" y="315.0" width="23" height="14" fill="#d20f39"/>
-<rect x="446" y="315.0" width="23" height="14" fill="#40a02b"/>
-<rect x="469" y="315.0" width="23" height="14" fill="#df8e1d"/>
-<rect x="492" y="315.0" width="23" height="14" fill="#1e66f5"/>
-<rect x="515" y="315.0" width="23" height="14" fill="#8839ef"/>
-<rect x="538" y="315.0" width="23" height="14" fill="#179299"/>
-<rect x="561" y="315.0" width="23" height="14" fill="#5c5f77"/>
+<rect x="400" y="350.0" width="23" height="14" fill="#acb0be"/>
+<rect x="423" y="350.0" width="23" height="14" fill="#d20f39"/>
+<rect x="446" y="350.0" width="23" height="14" fill="#40a02b"/>
+<rect x="469" y="350.0" width="23" height="14" fill="#df8e1d"/>
+<rect x="492" y="350.0" width="23" height="14" fill="#1e66f5"/>
+<rect x="515" y="350.0" width="23" height="14" fill="#8839ef"/>
+<rect x="538" y="350.0" width="23" height="14" fill="#179299"/>
+<rect x="561" y="350.0" width="23" height="14" fill="#5c5f77"/>
 </svg>
