@@ -175,38 +175,57 @@ def _hex(c):
     return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def avatar_data_uri(theme, dither=True):
+def avatar_data_uri(theme, w_px, h_px, mode="dither", scale=3):
+    """Avatar cropped to w:h. mode: "dither" | "ascii" (ascii-art png recolored to the card) | "image"."""
     import base64, io
     import numpy as np
     src = Image.open(ROOT / CFG["avatar"]).convert("RGB")
-    side = min(src.size)
-    src = src.crop(((src.width - side) // 2, (src.height - side) // 2, (src.width + side) // 2, (src.height + side) // 2))
-    buf = io.BytesIO()
-    if not dither:
-        src.resize((420, 420), Image.LANCZOS).save(buf, "JPEG", quality=88)
-        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-
+    l, tp, r, bt = CFG.get("avatar_trim", [0, 0, 0, 0])          # fractions to cut off each side
+    src = src.crop((round(l * src.width), round(tp * src.height),
+                    round(src.width * (1 - r)), round(src.height * (1 - bt))))
+    ch = round(src.width * h_px / w_px)
+    if ch > src.height:
+        cw_ = round(src.height * w_px / h_px)
+        src = src.crop(((src.width - cw_) // 2, 0, (src.width + cw_) // 2, src.height))
+    else:
+        top = round(CFG.get("avatar_top", 0.1) * (src.height - ch))   # 0 = keep top, 1 = keep bottom
+        src = src.crop((0, top, src.width, top + ch))
     t = THEMES[theme]
-    N, SCALE = 100, 3  # 100x100 "pixels", shown at 300px
-    g = ImageOps.autocontrast(src.convert("L").resize((N, N), Image.LANCZOS), cutoff=1)
+    buf = io.BytesIO()
+
+    if mode == "image":
+        src.resize((w_px * 2, h_px * 2), Image.LANCZOS).save(buf, "PNG", optimize=True)
+        return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+    if mode == "ascii":
+        # treat the ascii-art png as an ink mask: card background -> accent color
+        g = np.asarray(src.resize((w_px * 2, h_px * 2), Image.LANCZOS), dtype=float).max(axis=2)
+        lo_v, hi_v = np.percentile(g, 40), np.percentile(g, 99.7)
+        m = np.clip((g - lo_v) / max(hi_v - lo_v, 1), 0, 1)[..., None]
+        bg, ink = np.array(_hex(t["bg"])), np.array(_hex(t["title"]))
+        out = (bg + (ink - bg) * m).round().astype("uint8")
+        im = Image.fromarray(out).quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        im.save(buf, "PNG", optimize=True)
+        return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+    nw, nh = w_px // scale, h_px // scale
+    g = ImageOps.autocontrast(src.convert("L").resize((nw, nh), Image.LANCZOS), cutoff=1)
     v = np.asarray(g, dtype=float) / 255.0
     v = v ** (0.8 if theme == "dark" else 1.2)
     if theme == "light":
-        v = 1.0 - v          # dark ink on a light card
-    # 8x8 Bayer matrix
-    m = np.array([[0]])
+        v = 1.0 - v
+    bm = np.array([[0]])
     for _ in range(3):
-        m = np.block([[4 * m, 4 * m + 2], [4 * m + 3, 4 * m + 1]])
-    thr = (m + 0.5) / 64.0
-    thr = np.tile(thr, (N // 8 + 1, N // 8 + 1))[:N, :N]
+        bm = np.block([[4 * bm, 4 * bm + 2], [4 * bm + 3, 4 * bm + 1]])
+    thr = np.tile((bm + 0.5) / 64.0, (nh // 8 + 1, nw // 8 + 1))[:nh, :nw]
     L = 5
     idx = np.clip(np.floor(v * (L - 1) + thr), 0, L - 1).astype(int)
-    lo, hi = _hex(t["bg"]), _hex(t["art"] if theme == "dark" else t["key"])
+    lo, hi = _hex(t["bg"]), _hex(t["art"] if theme == "dark" else t["text"])
     pal = [tuple(round(lo[k] + (hi[k] - lo[k]) * (i / (L - 1)) ** 1.1) for k in range(3)) for i in range(L)]
-    out = np.zeros((N, N, 3), dtype="uint8")
+    out = np.zeros((nh, nw, 3), dtype="uint8")
     for i, col in enumerate(pal):
         out[idx == i] = col
-    Image.fromarray(out).resize((N * SCALE, N * SCALE), Image.NEAREST).save(buf, "PNG", optimize=True)
+    Image.fromarray(out).resize((nw * scale, nh * scale), Image.NEAREST).save(buf, "PNG", optimize=True)
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
@@ -232,9 +251,9 @@ def build_card(theme, stats):
     W = 58  # info column width in chars
     fs, cw_info, lh = 14, 14 * 0.602, 18.5
     style = CFG.get("avatar_style", "dither")  # "dither", "image" or "none"
-    IMG = 300
-    art_w = IMG if style != "none" else 0
-    art_h = IMG if style != "none" else 0
+    IMG_W, IMG_H = 300, 300
+    art_w = IMG_W if style != "none" else 0
+    art_h = IMG_H if style != "none" else 0
 
     rows = []  # list of list[(text, colorkey)]
 
@@ -285,11 +304,12 @@ def build_card(theme, stats):
 
     # avatar picture
     if style != "none":
-        ay = pad + (inner_h - art_h) / 2
-        svg.append(f'<defs><clipPath id="av"><rect x="{pad}" y="{ay:.1f}" width="{IMG}" height="{IMG}" rx="22"/></clipPath></defs>')
-        svg.append(f'<image x="{pad}" y="{ay:.1f}" width="{IMG}" height="{IMG}" preserveAspectRatio="xMidYMid slice" '
-                   f'clip-path="url(#av)" href="{avatar_data_uri(theme, style == "dither")}"/>')
-        svg.append(f'<rect x="{pad}" y="{ay:.1f}" width="{IMG}" height="{IMG}" rx="22" fill="none" stroke="{t["rule"]}" stroke-width="1"/>')
+        gx, ay = pad, pad + (inner_h - art_h) / 2
+        svg.append(f'<defs><clipPath id="av"><rect x="{gx}" y="{ay:.1f}" width="{IMG_W}" height="{IMG_H}" rx="22"/></clipPath></defs>')
+        svg.append(f'<image x="{gx}" y="{ay:.1f}" width="{IMG_W}" height="{IMG_H}" preserveAspectRatio="none" '
+                   f'{"style=" + chr(34) + "image-rendering:pixelated" + chr(34) if style == "dither" else ""} clip-path="url(#av)" '
+                   f'href="{avatar_data_uri(theme, IMG_W, IMG_H, style)}"/>')
+        svg.append(f'<rect x="{gx}" y="{ay:.1f}" width="{IMG_W}" height="{IMG_H}" rx="22" fill="none" stroke="{t["rule"]}" stroke-width="1"/>')
 
     # info
     iy = pad + (inner_h - info_h) / 2 + fs
@@ -366,7 +386,7 @@ def build_graph(theme, contribs):
 
     stats = [
         (f"{total:,}", "This Month"),
-        (f"{best:,}", f"Best Day ({best_day.strftime('%b %-d') if best_day else '-'})"),
+        (f"{best:,}", f"Best Day ({best_day.strftime('%b') + ' ' + str(best_day.day) if best_day else '-'})"),
         (f"{avg:.1f}", "Daily Average"),
         (f"{active}", "Active Days"),
         (f"{streak}d", "Current Streak"),

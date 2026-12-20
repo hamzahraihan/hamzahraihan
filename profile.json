@@ -2,8 +2,10 @@
   "github": "hamzahraihan",
   "name": "hamzah",
   "host": "hamzahraihan",
-  "avatar": "assets/avatar.png",
-  "avatar_style": "dither",
+  "avatar": "assets/ascii-avatar.png",
+  "avatar_style": "ascii",
+  "avatar_trim": [0.2, 0.36, 0.17, 0.035],
+  "avatar_top": 0.12,
   "about": [
     ["OS", "Windows 11"],
     ["Location", "Indonesia"],
