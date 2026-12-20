@@ -335,7 +335,7 @@ def build_card(theme, stats):
             svg.append(f'<line x1="{lx:.1f}" x2="{lx + (n - 0.6) * cw_info:.1f}" y1="{y - 4.5:.1f}" y2="{y - 4.5:.1f}" '
                        f'stroke="{t["rule"]}" stroke-width="1"/>')
     svg.append("</svg>")
-    return "\n".join(svg)
+    return re.sub(r"\n(?=<tspan|</text>)", "", "\n".join(svg))
 
 
 # --------------------------------------------------------------------------- graph
