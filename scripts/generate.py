@@ -266,6 +266,14 @@ def build_card(theme, stats):
         pre = f"- {title} "
         return [(pre, "key"), (" " * (W - len(pre)), "rule")]
 
+    def pair(l1, v1, l2, v2):
+        a, b = f". {l1}:", f"{l2}:"
+        v1, v2 = str(v1), str(v2)
+        d_total = W - (len(a) + len(v1) + len(b) + len(v2) + 7)  # 2 spaces per segment + " | "
+        d1, d2 = max(1, d_total // 2), max(1, d_total - d_total // 2)
+        return [(a, "key"), (" " + "." * d1 + " ", "dot"), (v1, "val"), (" | ", "dot"),
+                (b, "key"), (" " + "." * d2 + " ", "dot"), (v2, "val")]
+
     head = f"{CFG['name']}@{CFG['host']} "
     rows.append([(head, "head"), (" " * (W - len(head)), "rule")])
     items = list(CFG["about"]) + [["GitHub", USER]]
@@ -280,11 +288,8 @@ def build_card(theme, stats):
             rows.append(kv(k, v))
     rows.append(section("GitHub Stats"))
     f = lambda v: "-" if v is None else f"{v:,}"
-    rows.append(kv("Repos", f(stats["repos"])))
-    rows.append(kv("Stars", f(stats["stars"])))
-    rows.append(kv("Commits", f(stats["commits"])))
-    rows.append(kv("Followers", f(stats["followers"])))
-    rows.append(kv("Contributed", f(stats["contributed"])))
+    rows.append(pair("Repos", f"{f(stats['repos'])} {{Contributed: {f(stats['contributed'])}}}", "Stars", f(stats["stars"])))
+    rows.append(pair("Commits", f(stats["commits"]), "Followers", f(stats["followers"])))
     rows.append(None)  # swatches
 
     pad = 46
