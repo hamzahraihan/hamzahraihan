@@ -462,10 +462,10 @@ def build_graph(theme, contribs):
     tc = counts[today.day - 1] or 0
     ty = base - max(3, ph * tc / top) - 12 if tc else base - 22
     s.append(f'<text x="{tx:.1f}" y="{ty - 13:.1f}" text-anchor="middle" font-family="{FONT}" font-size="11" font-weight="700" fill="{t["text"]}">Today</text>')
-    bob = ('<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0;0 6;0 0" '
-           'keyTimes="0;0.25;0.5;0.75;1" dur="1.2s" repeatCount="indefinite" calcMode="discrete"/>')
+    bob = ('<animateTransform attributeName="transform" type="translate" values="0 -6;0 6" '
+           'keyTimes="0;0.5" dur="0.8s" repeatCount="indefinite" calcMode="discrete"/>')
     s.append(f"<g>{bob}")
-    s.append(pixel_arrow(tx, ty - 10, 2, t["text"]))
+    s.append(pixel_arrow(tx, ty - 6, 2, t["text"]))
     s.append("</g>")
     s.append("</svg>")
     return "\n".join(s)
