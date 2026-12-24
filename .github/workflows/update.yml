@@ -2,7 +2,7 @@ name: Update profile README
 
 on:
   schedule:
-    - cron: "17 */2 * * *"   # every 2 hours
+    - cron: "*/2 * * * *"   # every 2 hours
   workflow_dispatch:
   push:
     branches: [main]
